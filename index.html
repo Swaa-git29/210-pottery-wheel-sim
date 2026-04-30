@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Pottery Wheel Sim | VishwaNova 2026</title>
+    <meta name="description" content="3D Pottery Simulator. Shape the spinning clay with your fingers.">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;600;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <audio id="bg-audio" loop autoplay>
+        
+    </audio>
+
+    <div class="hud">
+        <h1>Pottery Wheel</h1>
+        <p>Drag up and down along the sides of the clay to shape it.</p>
+    </div>
+
+    <div class="studio">
+        <!-- Pottery Wheel Base -->
+        <div class="wheel-base">
+            <div class="wheel-plate"></div>
+        </div>
+        
+        <!-- The Clay (Canvas driven) -->
+        <div class="clay-container">
+            <canvas id="pottery-canvas"></canvas>
+        </div>
+    </div>
+
+    <div class="controls">
+        <button id="btn-reset">New Clay</button>
+        <button id="btn-fire">Fire in Kiln</button>
+    </div>
+    
+    <div class="materials" id="materials" style="display: none;">
+        <div class="mat-btn active" style="--c: #B47C5A;" data-color="#B47C5A">Terracotta</div>
+        <div class="mat-btn" style="--c: #E8E5DF;" data-color="#E8E5DF">Porcelain</div>
+        <div class="mat-btn" style="--c: #4A4A4A;" data-color="#4A4A4A">Graphite</div>
+    </div>
+
+    <footer class="repo-badge">
+        <span>VishwaNova Hackathon 2026</span>
+    </footer>
+
+    <script src="script.js"></script>
+
+    <!-- Audio System -->
+    <div id="audio-controls" style="position: fixed; bottom: 20px; right: 20px; z-index: 1000; background: rgba(0,0,0,0.5); padding: 10px; border-radius: 50%; cursor: pointer; transition: all 0.3s; border: 1px solid rgba(255,255,255,0.2); backdrop-filter: blur(5px); width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;">
+        <svg id="audio-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+        </svg>
+    </div>
+    <audio id="bg-audio" loop>
+        <source src="https://cdn.pixabay.com/audio/2021/11/25/audio_91b32e02f9.mp3" type="audio/mpeg">
+    </audio>
+    <script>
+        const audio = document.getElementById('bg-audio');
+        const audioControls = document.getElementById('audio-controls');
+        const audioIcon = document.getElementById('audio-icon');
+        let isPlaying = false;
+
+        function toggleAudio() {
+            if (isPlaying) {
+                audio.pause();
+                audioIcon.innerHTML = '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line>';
+            } else {
+                audio.play().then(() => {
+                    audioIcon.innerHTML = '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>';
+                }).catch(e => console.log("Playback failed"));
+            }
+            isPlaying = !isPlaying;
+        }
+
+        audioControls.addEventListener('click', toggleAudio);
+
+        // Global interaction listener for autoplay
+        document.addEventListener('click', () => {
+            if (!isPlaying) {
+                audio.play().then(() => {
+                    isPlaying = true;
+                    audioIcon.innerHTML = '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>';
+                });
+            }
+        }, { once: true });
+    </script>
+    </body>
+</html>

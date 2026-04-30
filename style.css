@@ -1,0 +1,181 @@
+:root {
+    --bg: #2B2A27;
+    --text: #FFF;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Outfit', sans-serif;
+    height: 100vh;
+    overflow: hidden;
+    touch-action: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.hud {
+    position: absolute;
+    top: 40px;
+    left: 40px;
+    z-index: 10;
+    pointer-events: none;
+}
+
+h1 {
+    font-size: 3rem;
+    font-weight: 900;
+    margin-bottom: 5px;
+    color: #D4A373;
+}
+
+p {
+    font-size: 1.1rem;
+    color: #999;
+}
+
+.studio {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    perspective: 1000px;
+}
+
+.wheel-base {
+    position: absolute;
+    bottom: 15vh;
+    width: 300px;
+    height: 60px;
+    background: linear-gradient(90deg, #333, #555, #333);
+    border-radius: 50%;
+    transform: rotateX(70deg);
+    box-shadow: 0 50px 30px rgba(0,0,0,0.8);
+    z-index: 1;
+}
+
+.wheel-plate {
+    position: absolute;
+    top: -10px;
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    background: conic-gradient(from 0deg, #555, #777, #555, #777, #555);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    100% { transform: rotate(360deg); }
+}
+
+.clay-container {
+    position: absolute;
+    bottom: calc(15vh + 30px);
+    width: 400px;
+    height: 500px;
+    z-index: 5;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+}
+
+#pottery-canvas {
+    width: 100%;
+    height: 100%;
+    touch-action: none;
+}
+
+.controls {
+    position: absolute;
+    bottom: 40px;
+    right: 40px;
+    display: flex;
+    gap: 15px;
+    z-index: 10;
+}
+
+button {
+    background: rgba(255, 255, 255, 0.1);
+    color: #FFF;
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 12px 24px;
+    border-radius: 30px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    backdrop-filter: blur(5px);
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-2px);
+}
+
+button#btn-fire {
+    background: #D4A373;
+    color: #111;
+    border: none;
+}
+
+button#btn-fire:hover {
+    background: #EAE2B7;
+}
+
+.materials {
+    position: absolute;
+    right: 40px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    z-index: 10;
+}
+
+.mat-btn {
+    padding: 10px 20px;
+    background: var(--c);
+    color: #000;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: all 0.2s;
+    text-align: center;
+}
+
+.mat-btn[data-color="#4A4A4A"] { color: #FFF; }
+
+.mat-btn.active {
+    transform: scale(1.1) translateX(-10px);
+    border-color: #FFF;
+    box-shadow: 0 0 15px var(--c);
+}
+
+.repo-badge {
+    position: absolute;
+    bottom: 20px;
+    left: 40px;
+    color: #666;
+    font-size: 0.9rem;
+    z-index: 10;
+}
+
+@media (max-width: 768px) {
+    .hud { top: 20px; left: 20px; }
+    h1 { font-size: 2.2rem; }
+    .controls { bottom: 20px; right: 20px; flex-direction: column; }
+    .materials { right: 20px; }
+    .clay-container { width: 100vw; height: 60vh; bottom: 20vh; }
+    .repo-badge { display: none; }
+}
